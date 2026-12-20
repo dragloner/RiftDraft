@@ -1,0 +1,16 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><title>RiftDraft · Подготовка</title>
+<style>/*CSS*/</style></head>
+<body><main>
+<header><b><svg width="32" height="34" viewBox="0 0 32 34" aria-hidden="true"><path fill="#97f3d0" d="M1 29 10 4h11L12 13h6L4 31zm13-1 9-18 7-5-6 18 6 8H18z"/></svg>RiftDraft</b><nav><button id="draft">Драфт</button><button id="swift">Swiftplay</button></nav></header>
+<div id="context"></div>
+<div class="grid"><aside><div id="pick"></div><div id="compare"></div></aside><article id="out" aria-live="polite"></article></div>
+<footer>Тестовый режим вне игры · Без доступа к клиенту LoL · 0.1.0
+<details><summary>Источники и ограничения</summary><p>Значки и названия из Riot Data Dragon. OP.GG предоставляет статистику через MCP. В сетевом режиме запрос уходит при нажатии кнопки. Отправляются названия чемпионов и роль, без Riot ID. Статистика по сочетаниям не доказывает, что покупка повысит шанс победы. Данные по слотам могут относиться к разным играм.</p>
+<p>RiftDraft is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p></details></footer>
+</main>
+<dialog id="finder"><div class="row"><h2 id="heading"></h2><button id="close" aria-label="Закрыть">×</button></div>
+<input id="query" autocomplete="off" placeholder="Поиск на русском или английском" aria-label="Чемпион"><div id="list"></div></dialog>
+<script>/*JS*/</script></body></html>

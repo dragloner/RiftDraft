@@ -1,0 +1,7 @@
+.env*
+*.key
+.cache/
+dist/
+private/
+*.log
+__pycache__/

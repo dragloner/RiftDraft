@@ -1,0 +1,32 @@
+*{box-sizing:border-box}body{margin:0;background:#0c1018;color:#f2f5fb;font:15px/1.5 "Segoe UI",Arial,sans-serif;color-scheme:dark}
+main{width:min(1080px,94%);margin:auto}header,header b,.row,nav,.pair,.side,.line,.face,.rune,.item,.choice,.stats,.actions{display:flex;align-items:center;gap:10px}
+header,.row,.line,.stats{justify-content:space-between}header{padding:24px 0 18px}header b{font-size:22px;letter-spacing:-.8px}
+nav,.roles{background:#191f2b;padding:4px;border-radius:14px;gap:3px}
+button,input,select{color:inherit;font:inherit;background:#242e3f;border:0;border-radius:10px;padding:10px 14px;min-height:43px;cursor:pointer}
+button:hover,select:hover,.choice:hover{background:#323e50}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #97f3d0}button:disabled{opacity:.48;cursor:default}
+nav button,.roles button{background:none;font-size:14px;font-weight:600;color:#adb6ca;min-height:38px;padding:6px 14px}
+.active,.main{background:#97f3d0!important;color:#0a2421!important;font-weight:700}.main{width:100%;margin-top:16px;min-height:48px}.main:hover{filter:brightness(1.08)}
+.grid{display:grid;grid-template-columns:minmax(320px,38fr) minmax(0,62fr);gap:18px;align-items:start}
+section,#pick,#compare:not(:empty),dialog{background:#161d29;border-radius:20px;padding:21px;margin-bottom:14px;border:1px solid #293142}
+aside,article{min-width:0}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1.3px;line-height:1.16}h2{font-size:19px;letter-spacing:-.3px}h3{font-size:16px}p{margin:8px 0}small,.muted,footer,summary{font-size:13px;color:#b1bed1}a,.good,summary:hover{color:#97f3d0}a{text-decoration:none}a:hover{text-decoration:underline}
+#context{margin:0 0 16px;color:#b1bed1;font-size:14px}.roles{display:flex;background:#0f1520;margin:14px 0}.roles button{padding:5px 2px;font-size:13px;flex:1}
+.pair{align-items:stretch;gap:9px}.pair button{padding:13px 4px;flex:1;min-width:0;background:#212b3b;font-weight:600;overflow-wrap:anywhere}.pair button:hover{background:#2a3648}
+.face{justify-content:center;margin:8px auto;width:48px;height:48px;border-radius:50%;background-color:#303a4b;box-shadow:0 0 0 2px #4a5c6e;flex:none;font-size:22px}
+.pair button:first-child .face{box-shadow:0 0 0 2px #82dbbe}.pair button:nth-child(2) .face{box-shadow:0 0 0 2px #e6a097}
+.side{gap:5px;justify-content:space-between}.side button{background:none;min-width:0;padding:3px;flex:1}.side .face{margin:6px auto;zoom:.86}
+summary{cursor:pointer;padding:10px 0}details{margin-top:8px}a,summary,button{touch-action:manipulation}.linkrow{display:flex;gap:15px;flex-wrap:wrap;font-weight:600;font-size:14px;margin-top:14px}
+.hero{position:relative;background:#152533 center 31%/cover;isolation:isolate;overflow:hidden;min-height:160px;display:flex;align-items:end}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0d1522eb,#0d15221c),linear-gradient(0deg,#101726ee,transparent 96%)}.hero small{color:#d7e1ef}.hero h1{margin:6px 0}
+.stats{gap:6px;flex-wrap:wrap}.line{padding:12px 0;border-bottom:1px solid #2b3546}.line:last-child{border:0;padding-bottom:0}.line strong{font-size:14px}
+.item,.rune{flex:1;gap:9px;min-width:0;font-size:14px;line-height:1.26;overflow-wrap:anywhere}.item i{flex:none;width:48px;height:48px;zoom:.83;border-radius:10px;background-color:#253044}
+.items,.runelist{display:grid;gap:11px;margin:13px 0 4px;grid-template-columns:repeat(3,minmax(0,1fr))}.runelist{grid-template-columns:1fr 1fr}
+.rune img{width:34px;height:34px;object-fit:contain}.rune{min-height:36px}.sub{padding:13px 0;border-bottom:1px solid #2b3546}.sub:last-child{border:0;padding-bottom:0}
+em{font-style:normal;color:#ffcc92}footer{padding:10px 0 36px}dialog{margin:auto;width:min(94%,520px);color:inherit;max-height:85dvh}dialog::backdrop{background:#080d18d9}
+input{width:100%;margin:14px 0;cursor:text}#list{overflow:auto;max-height:52dvh}.choice{width:100%;text-align:left;margin:4px 0;padding:5px 12px;min-height:48px}.choice .face{margin:0;zoom:.8}.choice small{margin-left:auto}
+#close{font-size:22px;padding:4px 14px}.row select{max-width:45%}.tip{margin-top:10px;color:#c7d2df;font-size:14px}
+@media(max-width:850px){.items{grid-template-columns:1fr 1fr}.grid{grid-template-columns:minmax(290px,36fr) minmax(0,64fr);gap:12px}section,#pick,#compare:not(:empty){padding:15px}}
+@media(max-width:715px){.grid{display:block}main{width:min(94%,530px)}header{padding:15px 0}header b{font-size:19px;gap:4px}nav button{padding:6px 9px}header svg{width:22px}.hero{min-height:148px}#context{font-size:13px}#compare:not(:empty){margin-bottom:12px}.face{margin:5px auto}.items{gap:10px}.rune,.item{font-size:13px}.rune img{width:28px;height:28px}.pair button{padding:9px 3px}.side .face{zoom:.77}}
+@media(max-width:370px){nav button{font-size:12px;padding:5px 6px}header b{font-size:16px}.side .face{zoom:.65}.runelist,.items{grid-template-columns:1fr}}
+.actions{margin:14px 0 4px;flex-wrap:wrap}.actions select{font-size:14px;min-width:0;flex:1 1 150px}
+.side button{padding:1px}.side small{font-size:12px}
+@media(max-width:380px){.side small{font-size:11px}.actions select{width:100%}}
