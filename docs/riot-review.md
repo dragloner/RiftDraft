@@ -4,11 +4,13 @@
 
 ## Описание для личной заявки
 
-RiftDraft is a free, non-commercial League of Legends study tool for personal use and limited private testing. There is no public distribution.
+RiftDraft is a free, non-commercial League of Legends study tool. Its source code is public for review. The proposed Riot API access is for personal use and limited private testing only. No hosted public service or public distribution with a personal key is planned.
 
-Version 0.1.0 runs locally in a browser. Before a match, the user manually selects champions and roles and can enter their own games played per champion. It compares rune pages, item builds, lane matchups and ally pairings with sample sizes. Swiftplay has a separate preparation guide. Sources include Riot Data Dragon, OP.GG MCP and dated public examples from LoLalytics and Mobalytics. The current version does not access the game client or active games.
+Version 0.1.0 runs locally in a browser. Before a match, users manually enter champions, roles and their own games played per champion. The tool compares historical item builds, rune pages, counters and ally pairings with sample sizes. Swiftplay has a separate guide. Sources are Riot Data Dragon for static data and art, OP.GG's documented MCP for aggregate statistics, and a few manually checked, dated examples from public LoLalytics and Mobalytics pages. No Riot API key is currently used.
 
-Planned for review: optional personal match history via ACCOUNT-V1 and MATCH-V5, post-game purchase analysis, and read-only display of visible champion picks during draft. We will seek guidance before enabling any live features. No hidden player identification, game memory access, input automation or automatic purchases.
+I am requesting personal Standard API access for opt-in match history. ACCOUNT-V1 would resolve a user's own Riot ID to a PUUID. MATCH-V5 match IDs, match details and timelines would be used to calculate play frequency by champion, role and queue and review item purchases after a match. No player identifiers would be sent to build providers or keys distributed to users.
+
+Future proposals for separate review include read-only visible draft picks and comparing alternatives based on visible items. There is no current client or live-game integration, overlay, memory access, input automation, hidden-player lookup or automatic purchasing.
 
 ## Вопросы о следующих версиях
 
