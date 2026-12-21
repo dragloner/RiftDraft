@@ -1,4 +1,4 @@
-"""Launch a private, loopback-only pregame statistics viewer."""
+"""Launch the local pregame and post-match viewer on loopback."""
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
 import webbrowser, json, secrets, sys

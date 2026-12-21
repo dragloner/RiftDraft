@@ -5,3 +5,4 @@ dist/
 private/
 *.log
 __pycache__/
+history-*.json

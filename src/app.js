@@ -4,15 +4,17 @@ const $=id=>document.getElementById(id), all=Object.keys(champs), ids=Object.fro
 const online='LOCAL_API_TOKEN'.length===40&&location.hostname==='127.0.0.1';
 const tokenValue='LOCAL_API_TOKEN', storageKey='riftdraft-pool-v1';
 const state={role:'mid',blue:{mid:'Yone'},red:{mid:'Leblanc'},swift:false,slots:[['Yone','mid'],['Garen','top']],slot:0};
+const fetched=new Map();
 let focusTag="",byResult=false,last=null;
 let pool={},epoch=0,target={},running=false;
 try{const s=JSON.parse(localStorage.getItem(storageKey)||'{}');for(const k of all) if(Number.isInteger(s[k])&&s[k]>0&&s[k]<=99999)pool[k]=s[k]}catch{}
+manualPool=pool;
 const num=n=>n.toLocaleString('ru-RU');
 const nm=k=>champs[k]?.[0]||'Выбрать';
 function face(k){const c=champs[k];return c?'<i class="face" style="background-image:url('+assets[c[2]]+');background-position:-'+c[3]+'px -'+c[4]+'px"></i>':'<i class="face">+</i>'}
 function item(i){const [name,s,x,y]=items[i];return '<span class="item '+(focusTag&&items[i][4].includes(focusTag)?'good':'')+'"><i style="background-image:url('+assets[s]+');background-position:-'+x+'px -'+y+'px"></i>'+name+'</span>'}
 function rune(i){const [name,file]=runes[i];return '<span class="rune">'+(assets[file]?'<img alt="" src="'+assets[file]+'">':'')+name+'</span>'}
-const link=(url,title)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+title+' ↗</a>';
+const link=(url,title)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+title+'</a>';
 const ctx=()=>state.swift?[...state.slots[state.slot],'']:[state.blue[state.role]||'',state.role,state.red[state.role]||''];
 const used=()=>[...Object.values(state.blue),...Object.values(state.red)].filter(Boolean);
 const src=(me,role,enemy)=>{
@@ -25,9 +27,11 @@ function pick(side,role,title){
 }
 function side(s){return '<div class="side">'+Object.entries(roles).map(([r,t])=>'<button data-pick="'+s+'" data-role="'+r+'" title="'+nm(state[s][r])+'" aria-label="'+t+' '+nm(state[s][r])+'">'+face(state[s][r])+'<small>'+t+'</small></button>').join('')+'</div>'}
 function profile(){
+ if((example&&!state.swift)||useHistory)return '<details id="profile"><summary>'+(example?'Демо-пул':('История · '+queues[state.swift?480:poolQueue===480?400:poolQueue]))+' · '+Object.keys(pool).length+'</summary>'+Object.entries(pool).map(([k,n])=>'<div class="fighter">'+face(k)+nm(k)+'<small>'+n+' игр</small></div>').join('')+'<button id="manual">Вернуть мой пул</button></details>';
  return '<details id="profile"><summary>Мой пул · '+Object.keys(pool).length+'</summary><p class="muted">Введи число игр вручную. Данные остаются в этом браузере.</p>'+Object.keys(pool).sort((a,b)=>pool[b]-pool[a]).map(k=>'<button class="choice" data-edit="'+k+'">'+face(k)+nm(k)+'<small>'+pool[k]+' игр</small></button>').join('')+'<button id="add">Добавить чемпиона</button></details>'
 }
 function render(){
+ pageMode(state.swift?'swift':'draft');pool=demoPool();
  epoch++;running=false;last=null;focusTag="";byResult=false;
  const [me,role,enemy]=ctx();
  $('draft').className=state.swift?'':'active';$('swift').className=state.swift?'active':'';
@@ -38,15 +42,16 @@ function render(){
  }else{
  html+='<div class="roles">'+Object.entries(roles).map(([r,t])=>'<button class="'+(r===role?'active':'')+'" data-lane="'+r+'">'+t+'</button>').join('')+'</div><div class="pair">'+pick('blue',role,'Твой пик')+pick('red',role,'Противник')+'</div><details id="teams"><summary>Обе команды · '+used().length+' из 10</summary><small>Союзники</small>'+side('blue')+'<small>Противники</small>'+side('red')+'</details>';
  }
+ if(!state.swift)html+='<button class="example" id="five">'+(example?'Повторить пример 5 на 5':'Пример 5 на 5 · Ёнэ против Ле Блан')+'</button>';
  html+=profile()+'<button class="main" id="load" '+(!me&&!enemy?'disabled':'')+'>'+(online?'Запросить статистику':'Показать данные')+'</button>';
- html+='<details><summary>Примеры без сети · 7</summary>'+samples.filter(x=>x.enemy).map(x=>'<button class="choice" data-demo="'+samples.indexOf(x)+'">'+face(x.champ)+nm(x.champ)+' / '+nm(x.enemy)+'</button>').join('')+'</details>';
+ html+='<details><summary>Примеры без сети · '+samples.filter(x=>x.enemy).length+'</summary>'+samples.filter(x=>x.enemy).map(x=>'<button class="choice" data-demo="'+samples.indexOf(x)+'">'+face(x.champ)+nm(x.champ)+' / '+nm(x.enemy)+'</button>').join('')+'</details>';
  $('pick').innerHTML=html;$('compare').innerHTML='';
  $('out').innerHTML=header(me,role,enemy)+guide()+(me&&!state.swift?src(me,role,enemy):'');
  if($('position'))$('position').onchange=e=>{state.slots[state.slot][1]=e.target.value;render()};
 }
-function header(me,role,enemy){
+function header(me,role,enemy,history=false){
  const art=assets[me+'_0.jpg'];
- return '<section class="hero" '+(art?'style="background-image:url('+art+')"':'')+'><div><small>'+roles[role]+'  /  '+(state.swift?'Swiftplay':'Драфт')+'</small><h1>'+(me?nm(me):'Выбор пика')+(enemy?' против '+nm(enemy):'')+'</h1><small>'+(pool[me]?'Игр в профиле — '+num(pool[me]):'Ручной выбор · вне игры')+'</small></div></section>';
+ return '<section class="hero" '+(art?'style="background-image:url('+art+')"':'')+'><div><small>'+roles[role]+'  /  '+(history?(replayDemo?'Пример':queues[histQueue]):state.swift?'Swiftplay':'Драфт')+'</small><h1>'+(me?nm(me):'Выбор пика')+(enemy?' против '+nm(enemy):'')+'</h1><small>'+(history?'Матч завершён':(example&&!state.swift)?'Учебный пример · условный пул':pool[me]?'Игр в профиле — '+num(pool[me]):'Ручной выбор · вне игры')+'</small></div></section>';
 }
 function guide(){
  return state.swift?'<section><h2>Подготовка к Swiftplay</h2><p>Сверь две позиции и приоритетную роль в клиенте. Проверь руны и заклинания для обоих пиков до поиска матча.</p><p>Старт с 3-го уровня и 1 400 золота. Вместо предметов Дорана доступны предметы Стража. Для души нужны два дракона.</p><p class="muted">Отдельной выборки Swiftplay у источника нет. Можно посмотреть руны и основу из рейтинговых игр для сравнения. Стартовые покупки из них скрыты.</p>'+link('https://support.riotgames.com/en-us/league-of-legends/gameplay/swiftplay-game-mode','Правила Riot')+'</section>':'<section><h2>Подготовка к драфту</h2><p>Начни с открытого соперника на линии. Добавь союзников по ролям и укажи свой пул. Сравни контрпики, затем выбери чемпиона для просмотра рун и предметов.</p><p class="muted">Если игрок может сменить линию, проверь каждый вероятный матчап отдельно. Источник не выделяет обычный драфт в отдельную выборку.</p></section>';
@@ -64,13 +69,15 @@ function view(kind,title,list){
 }
 function report(x,archived){
  let match=x.enemy;
- let h='<section><div class="stats"><h2>'+(match?'Сборки против '+nm(match):'Сборки по роли')+'</h2><small>OP.GG · '+x.patch+'</small></div><p class="muted">'+(archived?'Снимок 21.12.2026. ':'')+(state.swift?'Сравнение с Ranked, данные Swiftplay отсутствуют. ':match?'Статистика пары на линии. ':'Рейтинговые игры. ')+'У каждого варианта своя выборка.</p>';
+ let h='<section><div class="stats"><h2>'+(match?'Сборки против '+nm(match):'Сборки по роли')+'</h2><small>OP.GG · '+x.patch+'</small></div><p class="muted">'+(archived?'Снимок 21.12.2026. ':'')+(state.swift?'Справочно · Ranked. Выборки Swiftplay у OP.GG нет. ':match?'Статистика пары на линии. ':'Рейтинговые игры. ')+'У каждого варианта своя выборка.</p>';
  const opts={Armor:'Броня',SpellBlock:'Защита от магии',ArmorPenetration:'Пробивание брони',MagicPenetration:'Маг. пробивание',Tenacity:'Стойкость',LifeSteal:'Вампиризм',Health:'Здоровье'};
  h+='<div class="actions"><select id="order" aria-label="Сортировка"><option value="popular">По популярности</option><option value="bound" '+(byResult?'selected':'')+'>По результатам</option></select><select id="focus" aria-label="Свойство предметов"><option value="">Все свойства</option>'+Object.entries(opts).map(([k,v])=>'<option value="'+k+'" '+(focusTag===k?'selected':'')+'>'+v+'</option>').join('')+'</select></div>';
  if(byResult)h+='<p class="muted">Порядок по нижней границе 95% интервала Уилсона. Малая выборка снижает оценку. Победы не доказывают преимущество сборки.</p>';
  if(focusTag)h+='<p class="muted">Фильтр основы и обуви по свойствам Riot. Подходящие предметы выделены цветом.</p>';
  if(!state.swift)h+=view('start','Старт',x.start);
- h+=view('core','Основа',x.core)+view('boots','Обувь',x.boots)+view('runes','Руны',x.runes);
+ h+=view('core','Основа',x.core)+view('boots','Обувь',x.boots);
+ if(x.other?.length)h+=view('fourth','Четвёртый предмет по роли',x.other);
+ h+=view('runes','Руны',x.runes);
  if(x.against)h+='<p class="muted">Винрейт чемпиона в этой паре — '+(x.against[2]*100/x.against[1]).toFixed(1)+'% за '+num(x.against[1])+' игр.</p>';
  return h+src(x.champ,x.role,x.enemy)+'</section>';
 }
@@ -102,6 +109,7 @@ async function stats(me,r,opp,local){
  if(local)return sample(samples,me,r,opp);
  const res=await fetch('/stats',{method:'POST',headers:{'Content-Type':'application/json','X-Rift':tokenValue},body:JSON.stringify([me,r,opp]),signal:AbortSignal.timeout(45000)});
  const x=await res.json();if(!res.ok||x.patch!==obs.patch||x.champ!==me||x.role!==r||x.enemy!==opp)throw Error('provider');
+ fetched.set([me,r,opp].join('/'),x);
  return x;
 }
 async function comparePool(r,opp,local,id,get){
@@ -124,13 +132,19 @@ async function load(local=!online){
  let [me,r,opp]=ctx();const id=++epoch;running=true;last=null;
  $('load').disabled=true;$('load').textContent='Проверяю данные…';$('compare').innerHTML='';
  $('out').innerHTML=header(me,r,opp)+'<section>Проверяю источник…</section>';
- const get=async(a,b)=>{try{return await stats(a,r,b,local)}catch{return null}};
+ const cache=new Map();
+ const get=(a,b)=>{
+  const key=a+'/'+b;
+  if(!cache.has(key))cache.set(key,stats(a,r,b,local).catch(()=>null));
+  return cache.get(key)
+ };
  let x=me?await get(me,opp):null;
  if(epoch!==id)return;
  const empty='<section><h2>Нет проверенной выборки</h2><p>'+(local?'Этот вариант не сохранён. В версии для ПК доступен запрос OP.GG.':'Нет ответа для этой роли и патча. Проверь подключение и повтори запрос.')+'</p>'+(me?src(me,r,opp):'')+'</section>';
  last=x?[x,local]:null;
- $('out').innerHTML=header(me,r,opp)+(state.swift?guide():'')+(x?report(x,local):me?empty:guide())+second(me,r,opp);
+ $('out').innerHTML=header(me,r,opp)+(state.swift?guide():'')+(x?quick(x)+report(x,local):me?empty:guide())+second(me,r,opp);
  if(opp){
+  await teamView(me,r,opp,local,id,get);if(epoch!==id)return;
   const rival=await get(opp,'');if(epoch!==id)return;
   compare(rival,null);
   if(!rival)$('compare').innerHTML='<p>Статистика контрпиков недоступна.</p>'+src(opp,r,'');
@@ -138,7 +152,7 @@ async function load(local=!online){
     const own=await get(me,'');if(epoch!==id)return;
     if(own)compare(rival,own);
   }
-  await comparePool(r,opp,local,id,get);
+  if(!$('teamrank'))await comparePool(r,opp,local,id,get);
   if(epoch!==id)return;
   const others=Object.entries(roles).filter(([lane])=>lane!==r&&state.red[lane]);
   if(others.length){
@@ -159,12 +173,12 @@ async function load(local=!online){
  running=false;$('load').disabled=false;$('load').textContent=online?'Обновить статистику':'Показать данные';
 }
 function search(){
- const q=norm($('query').value);
+ const q=norm($('query').value);if(target.side==='item')return gearSearch(q);
  const keys=all.filter(k=>[k,...champs[k].slice(0,2)].some(s=>norm(s).includes(q))).sort((a,b)=>(pool[b]||0)-(pool[a]||0)||nm(a).localeCompare(nm(b),'ru'));
  $('list').innerHTML=(!q&&target.side!=='pool'&&target.side!=='slots'?'<button class="choice" data-key="">Очистить позицию</button>':'')+keys.map(k=>'<button class="choice" data-key="'+k+'" '+(target.side==='pool'?'':target.side==='slots'?(state.slots[1-state.slot][0]===k?'disabled':''):(used().includes(k)&&state[target.side][target.r]!==k?'disabled':''))+'>'+face(k)+nm(k)+'<small>'+champs[k][1]+'</small></button>').join('')+(keys.length?'':'<p>Нет совпадений</p>');
  $('list').scrollTop=0;
 }
-function openPicker(side,r){target={side,r};$('heading').textContent=side==='pool'?'Мой пул':'Выбери чемпиона';$('query').value='';search();$('finder').showModal();$('query').focus()}
+function openPicker(side,r){target={side,r};$('query').placeholder=side==='item'?'Поиск предмета':'Поиск на русском или английском';$('query').setAttribute('aria-label',side==='item'?'Предмет':'Чемпион');$('heading').textContent=side==='item'?'Предмет соперника':side==='pool'?'Мой пул':'Выбери чемпиона';$('query').value='';search();$('finder').showModal();$('query').focus()}
 function edit(k){
  const v=prompt('Сколько игр на '+nm(k)+'? Введи 0, чтобы убрать из пула.',pool[k]||'');
  if(v===null)return;
@@ -183,6 +197,9 @@ $('query').oninput=search;
 document.onclick=e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
  const d=b.dataset;
+ if(labClick(b)||historyClick(b))return;
+ if(d.go==='lab')return labEntry();
+ if(b.id==='five')return startExample();
  if(b.id==='close')return $('finder').close();
  if(b.id==='add')return openPicker('pool');
  if(d.edit)return edit(d.edit);
@@ -195,12 +212,12 @@ document.onclick=e=>{
   render();if(!state.swift&&target.r!==state.role)$('teams').open=true;return;
  }
  if(b.id==='load')return load();
- if(b.id==='reset'){if(state.swift)state.slots=[['','mid'],['','top']];else{state.blue={};state.red={}}}
+ if(b.id==='reset'){if(!state.swift)example=false;if(state.swift)state.slots=[['','mid'],['','top']];else{state.blue={};state.red={}}}
  else if(d.lane)state.role=d.lane;
  else if(d.slot!==undefined)state.slot=+d.slot;
- else if(d.demo!==undefined){let x=samples[+d.demo];state.swift=false;state.role=x.role;state.blue={[x.role]:x.champ};state.red={[x.role]:x.enemy};render();return load(true)}
- else if(d.use){state.blue[state.role]=d.use;render();return load()}
- else if(['swift','draft'].includes(b.id))state.swift=b.id==='swift';
+ else if(d.demo!==undefined){example=false;let x=samples[+d.demo];state.swift=false;state.role=x.role;state.blue={[x.role]:x.champ};state.red={[x.role]:x.enemy};render();return load(true)}
+ else if(d.use){state.blue[state.role]=d.use;render();return load(example||!online)}
+ else if(['swift','draft'].includes(b.id)){state.swift=b.id==='swift';render();jumpTop();if(!state.swift&&ctx()[0]&&sample(samples,...ctx())){if(example)$('teams').open=true;return load(true)}return}
  else return;
  render()
 };

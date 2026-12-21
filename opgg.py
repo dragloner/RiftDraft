@@ -9,7 +9,7 @@ from functools import lru_cache
 
 URL='https://mcp-api.op.gg/mcp'
 ROLES=('top','jungle','mid','adc','support')
-APP='RiftDraft/0.1.0'
+APP='RiftDraft/0.2.0'
 FIELDS=['champion','data.summary.id','data.summary.positions[].name',
         'data.summary.positions[].stats.play','data.trends.win.version',
         'data.weak_counters','data.strong_counters','data.synergies',
@@ -42,7 +42,7 @@ class Session:
     def __init__(self):
         self.headers={'Content-Type':'application/json','Accept':'application/json, text/event-stream','User-Agent':APP}
         self.opener=urllib.request.build_opener(Direct)
-        self.rpc('initialize',dict(protocolVersion='2025-06-18',capabilities={},clientInfo=dict(name='RiftDraft',version='0.1.0')))
+        self.rpc('initialize',dict(protocolVersion='2025-06-18',capabilities={},clientInfo=dict(name='RiftDraft',version='0.2.0')))
         self.rpc('notifications/initialized',{},notice=True)
 
     def rpc(self,method,params,notice=False):

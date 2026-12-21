@@ -30,3 +30,122 @@ input{width:100%;margin:14px 0;cursor:text}#list{overflow:auto;max-height:52dvh}
 .actions{margin:14px 0 4px;flex-wrap:wrap}.actions select{font-size:14px;min-width:0;flex:1 1 150px}
 .side button{padding:1px}.side small{font-size:12px}
 @media(max-width:380px){.side small{font-size:11px}.actions select{width:100%}}
+[hidden]{display:none!important}
+button{transition:background .15s ease}
+.primary,.on{background:#173f3c;color:#a4f3d7;font-weight:600}
+.primary:hover,.on:hover{background:#20544d}
+.example{background:none;color:#98e6cf;padding:6px 0;font-size:14px}
+.example:hover{background:none;text-decoration:underline}
+.quick .primary{width:100%;margin-top:8px}
+.scenario,.historyintro,.queue,.fighter,.tools,.metrics,.path,.strip,.candidate,.type,.range,.txn,.foelist button{display:flex;align-items:center;gap:12px}
+.scenario,.historyintro,.type,.metrics,.range{justify-content:space-between}
+.scenario{background-position:center,center 33%;background-size:cover;padding:23px 26px;min-height:142px}
+.scenario h1,.historyintro h1{font-size:32px;margin:6px 0}
+.scenario p,.historyintro p{color:#becde0;margin:6px 0 0;font-size:14px}
+.scenario strong{font-size:44px;font-variant-numeric:tabular-nums;letter-spacing:-1px;text-shadow:0 1px 14px #000;padding:0 10px;color:#cefdee}
+.track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:10px;gap:6px}
+.track button{text-align:left;position:relative;background:transparent;border-radius:12px;padding:9px 18px}
+.track b{font-size:19px;letter-spacing:-.3px}
+.track small,.metrics small,.price small,.candidate small,.path small{display:block}
+.track .selected,.path.chosen{background:#183539;box-shadow:inset 0 0 0 1px #509f8e}
+.track .selected b,.track .selected small,.metrics strong,.path.chosen b,.candidate span:last-child{color:#97f3d0}
+.track button:hover,.path:hover,.candidate:hover{background:#233346}
+.track .past b{color:#73c4b0}
+.labgrid{display:grid;grid-template-columns:minmax(0,33fr) minmax(0,67fr);gap:16px}
+.labgrid>*{min-width:0}
+.opp,.settings,.routes{padding:19px}
+.fighter .face,.candidate .face{margin:0}
+.fighter{margin:6px 0 15px}
+.fighter>small{margin-left:auto}
+.opp select{font-size:14px;width:100%;min-width:0}
+.foelist{margin:14px 0 8px}
+.foelist button{background:transparent;padding:3px 0;width:100%;font-size:14px;text-align:left;gap:10px}
+.foelist button:hover{color:#ffc1b7}
+.foelist button small{margin-left:auto;font-size:17px}
+.square{display:block;flex:none;width:48px;height:48px;border-radius:9px;zoom:.82}
+.tools{margin:12px 0;gap:8px}
+.tools button{font-size:13px;flex:auto;padding:6px}
+.explain{font-size:13px;color:#dfcedd;line-height:1.6}
+.range{margin:14px 0 4px}
+.range label{color:#c2cfe1;font-size:13px;flex:1;min-width:0}
+.range input{margin:5px 0;color:white;font-size:16px;cursor:text}
+.type{margin-top:5px;gap:4px}
+.type button{font-size:13px;min-height:36px;padding:4px 10px;margin-left:4px}
+.gold,.price{color:#f4d9a4;font-weight:600;font-variant-numeric:tabular-nums}
+.over{color:#ffad9f!important}
+.path{width:100%;padding:13px;text-align:left;margin-top:8px;gap:12px;background:#202a39}
+.strip{gap:4px}
+.pathname{flex:1;min-width:0}
+.price{text-align:right;font-size:16px;white-space:nowrap}
+.price small{font-weight:400}
+.path small,.friends{font-size:12px;margin-top:3px;line-height:1.5}
+.calcs{padding:19px 0 0}
+.metrics{background:#101824;padding:13px 17px;border-radius:12px;margin:11px 0;gap:5px}
+.metrics strong{font-size:25px;letter-spacing:-.5px;line-height:1.25}
+.delta{color:#d1f2e9;font-size:14px}
+.method{margin:0 6px 15px;font-size:14px}
+.candidate{width:100%;padding:10px;text-align:left;margin:10px 0 5px}
+.candidate span:last-child{margin-left:auto;text-align:right;white-space:nowrap}
+.candidate .face{zoom:.9}
+.friends{color:#bfcbde;padding-left:8px}
+#teamrank details,#teamrank summary{margin-bottom:0;padding-bottom:0}
+.historyintro{gap:16px}
+.queue{flex-wrap:wrap;margin-bottom:16px;gap:8px}
+.queue button{flex:auto}
+.mt{margin-top:24px}
+.txn{font-size:13px;flex-wrap:wrap;gap:10px;padding:10px 0;border-bottom:1px solid #303c4c}
+.txn .item{flex:1 1 130px}
+.txn b{color:#dfe4ed;font-variant-numeric:tabular-nums}
+.txn span:nth-child(2){width:100px}
+#cut{cursor:pointer;accent-color:#97f3d0}
+@media(max-width:950px){
+ .labgrid{grid-template-columns:minmax(245px,35fr) minmax(0,65fr);gap:10px}
+ .labgrid section{padding:14px}.path{padding:11px;gap:8px}
+ .path .square{zoom:.66}.track button{padding:8px 10px}
+ .metrics{padding:12px}.metrics small{font-size:12px}.type button{padding:4px 7px}
+ .range label{font-size:12px}.type small{font-size:12px}
+}
+@media(max-width:760px){
+ .scenario{padding:18px;min-height:136px}.scenario strong{font-size:31px;padding:0}
+ .scenario h1,.historyintro h1{font-size:25px}.scenario p{font-size:13px}
+ .labgrid{display:flex;flex-direction:column;gap:0}
+ .labgrid>div:first-child{display:contents}.labgrid>div:last-child{order:2}
+ .labgrid .opp{order:1}.labgrid .settings{order:3}
+ .track{gap:3px;padding:5px}.track button{text-align:center;padding:7px 0}
+ .track b{font-size:16px}.track small{font-size:12px}
+ .foelist{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+ .foelist button{width:auto;flex:1 1 44%;font-size:13px}.foelist .square{zoom:.66}
+ .opp .fighter{margin:0 0 9px}.fighter .face{zoom:.79}
+ .opp .tools{margin:8px 0}.opp .tools button{min-height:36px}
+ .historyintro{align-items:flex-start;flex-direction:column}
+ .type button{min-height:42px;padding:6px 16px}
+}
+@media(max-width:715px){
+ header{flex-wrap:wrap;gap:10px}header b{font-size:21px}nav{width:100%}nav button{flex:auto;padding:6px 3px;min-height:41px;font-size:13px}
+ .track small{font-size:11px}.track b{font-size:14px}.scenario{display:block;background-position:center,60% 35%}
+ .scenario strong{display:none}.scenario p{max-width:90%}
+ .track button{min-height:60px}.price{font-size:14px}
+ .path{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:6px}
+ .path .pathname{grid-row:2;grid-column:1/-1}
+ .price small{font-size:12px}
+ .metrics{gap:9px}.metrics>div{flex:1;min-width:0}
+ .metrics strong{font-size:21px}.metrics small{font-size:12px}
+ .labgrid .routes,.labgrid .opp{padding:13px}
+ .range label,.type small{font-size:14px}
+ .candidate{padding:8px;gap:8px}.candidate .face{zoom:.76}
+ .candidate small{font-size:12px}
+ .queue{gap:5px}.queue button{font-size:13px;flex:1 1 40%}
+}
+@media(max-width:380px){
+ .track small{display:none}.track button{min-height:43px}
+ .candidate{font-size:14px}.candidate .face{zoom:.64}
+ .foelist button{flex:1 1 100%}nav button{font-size:12px}
+}
+.classes{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;margin:9px 0;font-size:13px;color:#d4dbe8}
+.classes small{color:#96cfbd}.classes small:nth-of-type(2){color:#ecaaa5}
+.insight{font-size:14px;color:#e5ebf6}
+#after{width:100%;margin-top:6px;font-size:14px}
+#targetchamp,#reverse{margin-bottom:8px}#reverse{width:100%}
+@media(max-width:830px){.classes{grid-template-columns:1fr}.classes small{font-weight:600}}
+.exampleitem{margin:10px 0}.fighter.mt{margin-top:21px}
+#events{max-height:515px;overflow:auto;padding-right:8px}
